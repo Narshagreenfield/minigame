@@ -125,17 +125,17 @@ const rnd=(a,b)=>a+R()*(b-a),irnd=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.f
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const angDiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const GUNS={
- pistol:{name:'P92',ammo:'9mm',mag:15,dmg:25,rate:.10,spread:.05,speed:1500,range:600,reload:1.25,auto:false,pellets:1,len:20,zoom:1,col:'#c9c9c9',tier:1},
- smg:{name:'Vex',ammo:'9mm',mag:30,dmg:30,rate:.045,spread:.08,speed:1750,range:650,reload:2,auto:true,pellets:1,len:24,zoom:1,col:'#8fd0ff',tier:3},
- ar:{name:'KR4',ammo:'5.56',mag:30,dmg:35,rate:.11,spread:.045,speed:2250,range:900,reload:2.25,auto:true,pellets:1,len:30,zoom:1.12,col:'#ffc14d',tier:5},
- shotgun:{name:'M87',ammo:'12게이지',mag:5,dmg:60,rate:.85,spread:.10,speed:1250,range:500,reload:2.25,auto:false,pellets:8,len:28,zoom:1,col:'#ff7b5c',tier:3},
+ pistol:{name:'P92',ammo:'9mm',mag:15,dmg:17,rate:.10,spread:.05,speed:1500,range:500,reload:1.25,auto:false,pellets:1,len:20,zoom:1,col:'#c9c9c9',tier:1},
+ smg:{name:'Vex',ammo:'9mm',mag:30,dmg:21,rate:.065,spread:.08,speed:1750,range:600,reload:2,auto:true,pellets:1,len:24,zoom:1,col:'#8fd0ff',tier:3},
+ ar:{name:'KR4',ammo:'5.56',mag:30,dmg:24,rate:.105,spread:.045,speed:2250,range:900,reload:2.25,auto:true,pellets:1,len:30,zoom:1.12,col:'#ffc14d',tier:5},
+ shotgun:{name:'M87',ammo:'12게이지',mag:5,dmg:20,rate:.9,spread:.11,speed:1150,range:375,reload:2.25,auto:false,pellets:8,len:28,zoom:1,col:'#ff7b5c',tier:3},
  sniper:{name:'LB',ammo:'7.62',mag:5,dmg:80,rate:1.4,spread:.008,speed:3000,range:1500,reload:3,auto:false,pellets:1,len:40,zoom:1.5,col:'#c79bff',tier:4}
 };
 const WAIT=5;
 const PACK={'9mm':30,'5.56':30,'12게이지':10,'7.62':10};
 const DIFF=[{err:.2,react:.85,dmg:.45,see:520},{err:.12,react:.55,dmg:.65,see:640},{err:.065,react:.3,dmg:.9,see:760}];
 const ZONES=[{wait:45,shrink:35,r:2000,dps:1},{wait:30,shrink:30,r:1150,dps:2},{wait:25,shrink:25,r:580,dps:4},{wait:20,shrink:20,r:250,dps:7},{wait:15,shrink:20,r:70,dps:11},{wait:10,shrink:25,r:0,dps:16}];
-const NAMES='돌격감자 권총장인 호날두 메시갓 아오진짜 뚝내놔 에땁어디 밤하늘 총알탄사나이 풀숲요정 치킨헌터 야간순찰 번개손 조용한늑대 뚝배기장인 존버왕 파밍중독 새벽두시 라면대장 연막고양이 낙하산분실 자기장산책 헬멧수집가 붕대부자 문앞대기 지붕위참새 갈대밭 탄약거지 초보아님 무빙장인 백발백중 겁쟁이사자 감귤 도토리 바람돌이'.split(' ');
+const NAMES='돌격감자 권총장인 뚝내놔 에땁충 총잡이 밤하늘 총알탄사나이 풀숲요정 치킨헌터 야간순찰 번개손 조용한늑대 뚝배기장인 존버왕 파밍중독 새벽두시 라면대장 연막고양이 낙하산분실 자기장산책 헬멧수집가 붕대부자 문앞대기 지붕위참새 갈대밭 탄약거지 초보아님 무빙장인 백발백중 겁쟁이사자 감귤 도토리 바람돌이'.split(' ');
 
 let G=null,state='menu',diffIdx=1,soundOn=true,view={w:800,h:600,dpr:1},baseZoom=1;
 const keys={},mouse={x:0,y:0,down:false,clicked:false};
